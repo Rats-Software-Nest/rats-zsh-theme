@@ -1,0 +1,92 @@
+name: Docs
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r docs/requirements.txt
+      - run: sphinx-build -W --keep-going -b html docs /tmp/rats-docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation
+          path: /tmp/rats-docs
+
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: rats-zsh-theme-documentation
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: documentation
+          path: /tmp/rats-docs
+      - name: Store versioned documentation
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("package.toml", "rb"))["version"])')
+          if [ "$GITHUB_REF_NAME" = main ]; then channel="v$version"; else channel=develop; fi
+          python -c 'import re, sys; sys.exit(not re.fullmatch(r"develop|v[0-9]+\.[0-9]+\.[0-9]+", sys.argv[1]))' "$channel"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          remote_tip=$(git ls-remote origin refs/heads/gh-pages)
+          if [ -n "$remote_tip" ]; then
+            git fetch origin gh-pages
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan gh-pages
+          fi
+          rm -rf -- "$channel"
+          mv /tmp/rats-docs "$channel"
+          touch .nojekyll
+          printf '%s\n' "<meta http-equiv=\"refresh\" content=\"0; url=$channel/\">" > index.html
+          git add .
+          git diff --cached --quiet || git commit -m "Publica documentação $channel"
+          git push origin HEAD:gh-pages
+          mkdir /tmp/rats-site
+          git archive HEAD | tar -x -C /tmp/rats-site
+      - name: Check GitHub Pages availability
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::GitHub Pages indisponível. O HTML foi mantido no artefato e em gh-pages.'
+          fi
+      - if: steps.pages.outputs.available == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/rats-site
+      - if: steps.pages.outputs.available == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4

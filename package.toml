@@ -1,0 +1,8 @@
+name = "rats-zsh-theme"
+version = "0.1.0"
+license = "MIT"
+upstream = "https://github.com/ohmyzsh/ohmyzsh/blob/9114853/themes/aussiegeek.zsh-theme"
+palette_status = "stable"
+palette_source = "https://github.com/Rats-Software-Nest/rats-theme/blob/04ceb380c8b002c3250587f7d6be816a91709960/rats-original-v1.toml"
+palette_revision = "04ceb380c8b002c3250587f7d6be816a91709960"
+palette_sha256 = "b993c7221e3207b3dc93197390d05628bee66028ca25cceaeeeca275fb4b5108"
