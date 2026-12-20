@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Cores e formato &#8212; Documentação rats-zsh-theme </title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../_static/rats-original.css?v=919dae46" />
+    <script src="../_static/documentation_options.js?v=8946c2f5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=71a39b36"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Buscar" href="../search.html" />
+    <link rel="next" title="Contribuição" href="../development/contributing.html" />
+    <link rel="prev" title="Instalação" href="../guide/install.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="cores-e-formato">
+<h1>Cores e formato<a class="headerlink" href="#cores-e-formato" title="Link para este cabeçalho">¶</a></h1>
+<p>O prompt mantém o formato do aussiegeek: hora e <code class="docutils literal notranslate"><span class="pre">usuário&#64;host:caminho</span></code> entre colchetes, informação do git e do ruby, e <code class="docutils literal notranslate"><span class="pre">$</span></code> na segunda linha. O negrito segue o original.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parte</p></th>
+<th class="head"><p>Papel rats</p></th>
+<th class="head"><p>Cor</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Colchetes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">erro</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#FB4934</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Hora e <code class="docutils literal notranslate"><span class="pre">usuário&#64;host:caminho</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">acento</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#D79921</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Git</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sucesso</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#B8BB26</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ruby</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">andamento</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#FABD2F</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>As cores usam a sintaxe <code class="docutils literal notranslate"><span class="pre">%F{#RRGGBB}</span></code> do zsh, independente da paleta ANSI do terminal. Em terminais sem cor de 24 bits, o zsh aproxima as cores para a paleta disponível.</p>
+<p>A paleta vem de <code class="docutils literal notranslate"><span class="pre">palette/rats-original-v1.toml</span></code>, cópia verificada do rats-theme. O teste <code class="docutils literal notranslate"><span class="pre">tests/check_colours.py</span></code> impede o uso de cores fora dela.</p>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">rats-zsh-theme</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Ir" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navegação</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/install.html">Instalação</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Cores e formato</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/contributing.html">Contribuição</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="../guide/install.html" title="capítulo anterior">Instalação</a></li>
+      <li>Next: <a href="../development/contributing.html" title="próximo capítulo">Contribuição</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/architecture/cores.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
